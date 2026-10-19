@@ -47,7 +47,7 @@ There are three basic steps to making crowdmap changes:
 
 This is probably the most important step as it uploads the changed map data to github. The easiest way to export the map after you have made changes is to use the command **map save all map**, this will save the map in your map folder of your Mudlet profile.
 
-There are two versions of the map you will need to upload into your pull request: the **binary map file** and the **JSON map file**.
+Upload only the **binary map file** named `map`. Do not upload the JSON map or explorer files: the shared Crowdmap Platform generates those automatically after merge.
 
 After you have your map files, log into your github account (if you haven't done
 so already) and go to
@@ -57,12 +57,14 @@ Press the `Upload files` button right above the file listing:
 
 ![Location of the upload files button](images/upload_files.png)
 
-There are four files that need to be uploaded/changed:
-1. The binary map file
-2. The JSON map file (save both with `map save all map`)
-3. The changelog (add a short description of change)
-4. The version (increment by 1)
+There are three files that need to be uploaded/changed:
 
-Once you have completed these four changes you can commit your pull request to the main branch.
+1. `Map/map`: the binary map file saved by Mudlet (use the file named `map`, not its JSON export).
+2. `Map/changelog.txt`: add a short description of the change.
+3. `Map/version.txt`: increase the existing number by exactly one.
+
+Once you have completed these three changes, commit them in your fork and open a pull request targeting the upstream `development` branch. Automated checks validate the map and provide textual and visual diffs. After maintainer review and merge, the map, generated JSON exports, and explorer are published automatically.
+
+The current [contribution instructions](https://github.com/IRE-Mudlet-Mapping/ImperianCrowdmap/blob/development/CONTRIBUTING.md) are maintained alongside the repository.
 
 ![Create new branch ticked](images/commit_changes.png)
